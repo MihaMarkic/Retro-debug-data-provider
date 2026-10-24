@@ -16,7 +16,13 @@ public interface IFileService
     /// </summary>
     /// <param name="path"></param>
     /// <returns></returns>
-    Stream OpenRead(string path);
+    FileStream OpenRead(string path);
+    /// <summary>
+    /// Opens an existing file for writing.
+    /// </summary>
+    /// <param name="path"></param>
+    /// <returns></returns>
+    FileStream OpenWrite(string path);
     /// <summary>
     /// Reads text content from a file.
     /// </summary>
@@ -39,11 +45,17 @@ public interface IFileService
     /// <param name="ct"></param>
     /// <returns></returns>
     Task WriteAllTextAsync(string path, string text, CancellationToken ct = default);
+
+    Task WriteAllBytesAsync(string path, ReadOnlyMemory<byte> data, CancellationToken ct = default);
     /// <summary>
     /// Deletes a file.
     /// </summary>
     /// <param name="path"></param>
-    void Delete(string path);
+    void DeleteFile(string path);
+
+    void CreateDirectory(string path);
+    ImmutableArray<string> GetFiles(string path, string searchPattern, SearchOption searchOption);
+    ImmutableArray<string> GetFiles(string path, string searchPattern);
 }
 
 /// <summary>

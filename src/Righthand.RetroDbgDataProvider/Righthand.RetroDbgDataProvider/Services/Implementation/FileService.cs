@@ -22,8 +22,9 @@ public class FileService: IFileService
     /// <inheritdoc cref="IFileService"/>
     public bool FileExists(string path) => File.Exists(path);
     /// <inheritdoc cref="IFileService"/>
-    public Stream OpenRead(string path) => File.OpenRead(path);
-
+    public FileStream OpenRead(string path) => File.OpenRead(path);
+    /// <inheritdoc cref="IFileService"/>
+    public FileStream OpenWrite(string path) => File.OpenWrite(path);
     /// <inheritdoc cref=""/>
     public async Task<string> ReadAllTextAsync(string path, ReadAllTextOption options = ReadAllTextOption.FixLineEndings,
         CancellationToken ct = default)
@@ -47,6 +48,23 @@ public class FileService: IFileService
     /// <inheritdoc cref="IFileService"/>
     public Task WriteAllTextAsync(string path, string text, CancellationToken ct = default)
         => File.WriteAllTextAsync(path, text, ct);
+
+    public async Task WriteAllBytesAsync(string path, ReadOnlyMemory<byte> data, CancellationToken ct = default)
+    {
+	    await File.WriteAllBytesAsync(path, data, ct);
+    }
+
     /// <inheritdoc cref="IFileService"/>
-    public void Delete(string path) => File.Delete(path);
+    public void DeleteFile(string path) => File.Delete(path);
+
+    public void CreateDirectory(string path) => Directory.CreateDirectory(path);
+
+    public ImmutableArray<string> GetFiles(string path, string searchPattern, SearchOption searchOption)
+    {
+	    return [..Directory.GetFiles(path, searchPattern, searchOption)];
+    }
+    public ImmutableArray<string> GetFiles(string path, string searchPattern)
+    {
+	    return [..Directory.GetFiles(path, searchPattern)];
+    }
 }
