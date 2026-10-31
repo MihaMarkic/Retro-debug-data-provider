@@ -16,13 +16,13 @@ public interface IFileService
     /// </summary>
     /// <param name="path"></param>
     /// <returns></returns>
-    FileStream OpenRead(string path);
+    Stream OpenRead(string path);
     /// <summary>
     /// Opens an existing file for writing.
     /// </summary>
     /// <param name="path"></param>
     /// <returns></returns>
-    FileStream OpenWrite(string path);
+    Stream OpenWrite(string path);
     /// <summary>
     /// Reads text content from a file.
     /// </summary>

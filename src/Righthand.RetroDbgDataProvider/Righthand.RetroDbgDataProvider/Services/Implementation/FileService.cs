@@ -22,9 +22,9 @@ public class FileService: IFileService
     /// <inheritdoc cref="IFileService"/>
     public bool FileExists(string path) => File.Exists(path);
     /// <inheritdoc cref="IFileService"/>
-    public FileStream OpenRead(string path) => File.OpenRead(path);
+    public Stream OpenRead(string path) => File.OpenRead(path);
     /// <inheritdoc cref="IFileService"/>
-    public FileStream OpenWrite(string path) => File.OpenWrite(path);
+    public Stream OpenWrite(string path) => File.OpenWrite(path);
     /// <inheritdoc cref=""/>
     public async Task<string> ReadAllTextAsync(string path, ReadAllTextOption options = ReadAllTextOption.FixLineEndings,
         CancellationToken ct = default)
