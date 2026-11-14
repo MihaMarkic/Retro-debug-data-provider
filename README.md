@@ -13,7 +13,16 @@ This project goal is to provide as much debugging support as possible for retro 
 
 I will add more services and more support types along the path.
 
-This is a .NET 8+ cross-platform library.
+This is a .NET 11+ cross-platform library.
+
+## History
+
+0.5.0
+
+- switches to .NET 11
+- updates libraries to 11
+
+... undocumented earlier changes
 
 ## Dependency injection support
 
