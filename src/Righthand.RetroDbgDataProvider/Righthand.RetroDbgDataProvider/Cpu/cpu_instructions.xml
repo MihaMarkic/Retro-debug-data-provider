@@ -1,0 +1,335 @@
+<Instructions Source="https://6502.org/users/obelisk/6502/instructions.html">
+    <Instruction Name="ADC">
+        <AddressingMode Name="Immediate" OpCode="69" Bytes="2" Cycles="2" />
+        <AddressingMode Name="ZeroPage" OpCode="65" Bytes="2" Cycles="3" />
+        <AddressingMode Name="ZeroPageX" OpCode="75" Bytes="2" Cycles="4" />
+        <AddressingMode Name="Absolute" OpCode="6d" Bytes="3" Cycles="4" />
+        <AddressingMode Name="AbsoluteX" OpCode="7d" Bytes="3" Cycles="4">
+            <AdditionalCycles Number="1" Reason="PageCrossed" />
+        </AddressingMode>
+        <AddressingMode Name="AbsoluteY" OpCode="79" Bytes="2" Cycles="4">
+            <AdditionalCycles Number="1" Reason="PageCrossed" />
+        </AddressingMode>
+        <AddressingMode Name="IndirectX" OpCode="61" Bytes="2" Cycles="6" />
+        <AddressingMode Name="IndirectY" OpCode="71" Bytes="2" Cycles="5">
+            <AdditionalCycles Number="1" Reason="PageCrossed" />
+        </AddressingMode>
+    </Instruction>
+    <Instruction Name="AND">
+        <AddressingMode Name="Immediate" OpCode="29" Bytes="2" Cycles="2" />
+        <AddressingMode Name="ZeroPage" OpCode="25" Bytes="2" Cycles="3" />
+        <AddressingMode Name="ZeroPageX" OpCode="35" Bytes="2" Cycles="4" />
+        <AddressingMode Name="Absolute" OpCode="2d" Bytes="3" Cycles="4" />
+        <AddressingMode Name="AbsoluteX" OpCode="3d" Bytes="3" Cycles="4">
+            <AdditionalCycles Number="1" Reason="PageCrossed" />
+        </AddressingMode>
+        <AddressingMode Name="AbsoluteY" OpCode="39" Bytes="3" Cycles="4">
+            <AdditionalCycles Number="1" Reason="PageCrossed" />
+        </AddressingMode>
+        <AddressingMode Name="IndirectX" OpCode="21" Bytes="2" Cycles="6" />
+        <AddressingMode Name="IndirectY" OpCode="31" Bytes="2" Cycles="5">
+            <AdditionalCycles Number="1" Reason="PageCrossed" />
+        </AddressingMode>
+    </Instruction>
+    <Instruction Name="ASL">
+        <AddressingMode Name="Accumulator" OpCode="0a" Bytes="1" Cycles="2" />
+        <AddressingMode Name="ZeroPage" OpCode="06" Bytes="2" Cycles="5" />
+        <AddressingMode Name="ZeroPageX" OpCode="16" Bytes="2" Cycles="6" />
+        <AddressingMode Name="Absolute" OpCode="0e" Bytes="3" Cycles="6" />
+        <AddressingMode Name="AbsoluteX" OpCode="1e" Bytes="3" Cycles="7" />
+    </Instruction>
+    <Instruction Name="BCC">
+        <AddressingMode Name="Relative" OpCode="90" Bytes="2" Cycles="2">
+            <AdditionalCycles Number="1" Reason="BranchSucceeds" />
+            <AdditionalCycles Number="2" Reason="NewPage" />
+        </AddressingMode>
+    </Instruction>
+    <Instruction Name="BCS">
+        <AddressingMode Name="Relative" OpCode="b0" Bytes="2" Cycles="2">
+            <AdditionalCycles Number="1" Reason="BranchSucceeds" />
+            <AdditionalCycles Number="2" Reason="NewPage" />
+        </AddressingMode>
+    </Instruction>
+    <Instruction Name="BEQ">
+        <AddressingMode Name="Relative" OpCode="f0" Bytes="2" Cycles="2">
+            <AdditionalCycles Number="1" Reason="BranchSucceeds" />
+            <AdditionalCycles Number="2" Reason="NewPage" />
+        </AddressingMode>
+    </Instruction>
+    <Instruction Name="BIT">
+        <AddressingMode Name="ZeroPage" OpCode="24" Bytes="2" Cycles="3" />
+        <AddressingMode Name="Absolute" OpCode="2c" Bytes="3" Cycles="4" />
+    </Instruction>
+    <Instruction Name="BMI">
+        <AddressingMode Name="Relative" OpCode="30" Bytes="2" Cycles="2">
+            <AdditionalCycles Number="1" Reason="BranchSucceeds" />
+            <AdditionalCycles Number="2" Reason="NewPage" />
+        </AddressingMode>
+    </Instruction>
+    <Instruction Name="BNE">
+        <AddressingMode Name="Relative" OpCode="d0" Bytes="2" Cycles="2">
+            <AdditionalCycles Number="1" Reason="BranchSucceeds" />
+            <AdditionalCycles Number="2" Reason="NewPage" />
+        </AddressingMode>
+    </Instruction>
+    <Instruction Name="BPL">
+        <AddressingMode Name="Relative" OpCode="10" Bytes="2" Cycles="2">
+            <AdditionalCycles Number="1" Reason="BranchSucceeds" />
+            <AdditionalCycles Number="2" Reason="NewPage" />
+        </AddressingMode>
+    </Instruction>
+    <Instruction Name="BRK">
+        <AddressingMode Name="Implied" OpCode="00" Bytes="1" Cycles="7" />
+    </Instruction>
+    <Instruction Name="BVC">
+        <AddressingMode Name="Relative" OpCode="50" Bytes="2" Cycles="2">
+            <AdditionalCycles Number="1" Reason="BranchSucceeds" />
+            <AdditionalCycles Number="2" Reason="NewPage" />
+        </AddressingMode>
+    </Instruction>
+    <Instruction Name="BVS">
+        <AddressingMode Name="Relative" OpCode="70" Bytes="2" Cycles="2">
+            <AdditionalCycles Number="1" Reason="BranchSucceeds" />
+            <AdditionalCycles Number="2" Reason="NewPage" />
+        </AddressingMode>
+    </Instruction>
+    <Instruction Name="CLC">
+        <AddressingMode Name="Implied" OpCode="18" Bytes="1" Cycles="2" />
+    </Instruction>
+    <Instruction Name="CLD">
+        <AddressingMode Name="Implied" OpCode="d8" Bytes="1" Cycles="2" />
+    </Instruction>
+    <Instruction Name="CLI">
+        <AddressingMode Name="Implied" OpCode="58" Bytes="1" Cycles="2" />
+    </Instruction>
+    <Instruction Name="CLV">
+        <AddressingMode Name="Implied" OpCode="b8" Bytes="1" Cycles="2" />
+    </Instruction>
+    <Instruction Name="CMP">
+        <AddressingMode Name="Immediate" OpCode="c9" Bytes="2" Cycles="2" />
+        <AddressingMode Name="ZeroPage" OpCode="c5" Bytes="2" Cycles="3" />
+        <AddressingMode Name="ZeroPageX" OpCode="d5" Bytes="2" Cycles="4" />
+        <AddressingMode Name="Absolute" OpCode="cd" Bytes="3" Cycles="4" />
+        <AddressingMode Name="AbsoluteX" OpCode="dd" Bytes="3" Cycles="4">
+            <AdditionalCycles Number="1" Reason="PageCrossed" />
+        </AddressingMode>
+        <AddressingMode Name="AbsoluteY" OpCode="d9" Bytes="3" Cycles="4">
+            <AdditionalCycles Number="1" Reason="PageCrossed" />
+        </AddressingMode>
+        <AddressingMode Name="IndirectX" OpCode="c1" Bytes="2" Cycles="6" />
+        <AddressingMode Name="IndirectY" OpCode="d1" Bytes="2" Cycles="5">
+            <AdditionalCycles Number="1" Reason="PageCrossed" />
+        </AddressingMode>
+    </Instruction>
+    <Instruction Name="CPX">
+        <AddressingMode Name="Immediate" OpCode="e0" Bytes="2" Cycles="2" />
+        <AddressingMode Name="ZeroPage" OpCode="e4" Bytes="2" Cycles="3" />
+        <AddressingMode Name="Absolute" OpCode="ec" Bytes="3" Cycles="4" />
+    </Instruction>
+    <Instruction Name="CPY">
+        <AddressingMode Name="Immediate" OpCode="c0" Bytes="2" Cycles="2" />
+        <AddressingMode Name="ZeroPage" OpCode="c4" Bytes="2" Cycles="3" />
+        <AddressingMode Name="Absolute" OpCode="cc" Bytes="3" Cycles="4" />
+    </Instruction>
+    <Instruction Name="DEC">
+        <AddressingMode Name="ZeroPage" OpCode="c6" Bytes="2" Cycles="5" />
+        <AddressingMode Name="ZeroPageX" OpCode="d6" Bytes="2" Cycles="6" />
+        <AddressingMode Name="Absolute" OpCode="ce" Bytes="3" Cycles="6" />
+        <AddressingMode Name="AbsoluteX" OpCode="de" Bytes="3" Cycles="7" />
+    </Instruction>
+    <Instruction Name="DEX">
+        <AddressingMode Name="Implied" OpCode="ac" Bytes="1" Cycles="2" />
+    </Instruction>
+    <Instruction Name="DEY">
+        <AddressingMode Name="Implied" OpCode="88" Bytes="1" Cycles="2" />
+    </Instruction>
+    <Instruction Name="EOR">
+        <AddressingMode Name="Immediate" OpCode="49" Bytes="2" Cycles="2" />
+        <AddressingMode Name="ZeroPage" OpCode="45" Bytes="2" Cycles="3" />
+        <AddressingMode Name="ZeroPageX" OpCode="55" Bytes="2" Cycles="4" />
+        <AddressingMode Name="Absolute" OpCode="4d" Bytes="3" Cycles="4" />
+        <AddressingMode Name="AbsoluteX" OpCode="5d" Bytes="3" Cycles="4">
+            <AdditionalCycles Number="1" Reason="PageCrossed" />
+        </AddressingMode>
+        <AddressingMode Name="AbsoluteY" OpCode="59" Bytes="3" Cycles="4">
+            <AdditionalCycles Number="1" Reason="PageCrossed" />
+        </AddressingMode>
+        <AddressingMode Name="IndirectX" OpCode="41" Bytes="2" Cycles="6" />
+        <AddressingMode Name="IndirectY" OpCode="51" Bytes="2" Cycles="5">
+            <AdditionalCycles Number="1" Reason="PageCrossed" />
+        </AddressingMode>
+    </Instruction>
+    <Instruction Name="INC">
+        <AddressingMode Name="ZeroPage" OpCode="e6" Bytes="2" Cycles="5" />
+        <AddressingMode Name="ZeroPageX" OpCode="f6" Bytes="2" Cycles="6" />
+        <AddressingMode Name="Absolute" OpCode="ee" Bytes="3" Cycles="6" />
+        <AddressingMode Name="AbsoluteX" OpCode="fe" Bytes="3" Cycles="7" />
+    </Instruction>
+    <Instruction Name="INX">
+        <AddressingMode Name="Implied" OpCode="e8" Bytes="1" Cycles="2" />
+    </Instruction>
+    <Instruction Name="INY">
+        <AddressingMode Name="Implied" OpCode="c8" Bytes="1" Cycles="2" />
+    </Instruction>
+    <Instruction Name="JMP">
+        <AddressingMode Name="Absolute" OpCode="4c" Bytes="3" Cycles="3" />
+        <AddressingMode Name="Indirect" OpCode="6c" Bytes="3" Cycles="5" />
+    </Instruction>
+    <Instruction Name="JSR">
+        <AddressingMode Name="Absolute" OpCode="20" Bytes="3" Cycles="6" />
+    </Instruction>
+    <Instruction Name="LDA">
+        <AddressingMode Name="Immediate" OpCode="a9" Bytes="2" Cycles="2" />
+        <AddressingMode Name="ZeroPage" OpCode="a5" Bytes="2" Cycles="3" />
+        <AddressingMode Name="ZeroPageX" OpCode="b5" Bytes="2" Cycles="4" />
+        <AddressingMode Name="Absolute" OpCode="ad" Bytes="3" Cycles="4" />
+        <AddressingMode Name="AbsoluteX" OpCode="bd" Bytes="3" Cycles="4">
+            <AdditionalCycles Number="1" Reason="PageCrossed" />
+        </AddressingMode>
+        <AddressingMode Name="AbsoluteY" OpCode="b9" Bytes="3" Cycles="4">
+            <AdditionalCycles Number="1" Reason="PageCrossed" />
+        </AddressingMode>
+        <AddressingMode Name="IndirectX" OpCode="a1" Bytes="2" Cycles="6" />
+        <AddressingMode Name="IndirectY" OpCode="b1" Bytes="2" Cycles="5">
+            <AdditionalCycles Number="1" Reason="PageCrossed" />
+        </AddressingMode>
+    </Instruction>
+    <Instruction Name="LDX">
+        <AddressingMode Name="Immediate" OpCode="a2" Bytes="2" Cycles="2" />
+        <AddressingMode Name="ZeroPage" OpCode="a6" Bytes="2" Cycles="3" />
+        <AddressingMode Name="ZeroPageY" OpCode="b6" Bytes="2" Cycles="4" />
+        <AddressingMode Name="Absolute" OpCode="ae" Bytes="3" Cycles="4" />
+        <AddressingMode Name="AbsoluteY" OpCode="be" Bytes="3" Cycles="4">
+            <AdditionalCycles Number="1" Reason="PageCrossed" />
+        </AddressingMode>
+    </Instruction>
+    <Instruction Name="LDY">
+        <AddressingMode Name="Immediate" OpCode="a0" Bytes="2" Cycles="2" />
+        <AddressingMode Name="ZeroPage" OpCode="a4" Bytes="2" Cycles="3" />
+        <AddressingMode Name="ZeroPageX" OpCode="b4" Bytes="2" Cycles="4" />
+        <AddressingMode Name="Absolute" OpCode="ac" Bytes="3" Cycles="4" />
+        <AddressingMode Name="AbsoluteX" OpCode="bc" Bytes="3" Cycles="4">
+            <AdditionalCycles Number="1" Reason="PageCrossed" />
+        </AddressingMode>
+    </Instruction>
+    <Instruction Name="LSR">
+        <AddressingMode Name="Accumulator" OpCode="4a" Bytes="1" Cycles="2" />
+        <AddressingMode Name="ZeroPage" OpCode="46" Bytes="2" Cycles="5" />
+        <AddressingMode Name="ZeroPageX" OpCode="56" Bytes="2" Cycles="6" />
+        <AddressingMode Name="Absolute" OpCode="4e" Bytes="3" Cycles="6" />
+        <AddressingMode Name="AbsoluteX" OpCode="5e" Bytes="3" Cycles="7" />
+    </Instruction>
+    <Instruction Name="NOP">
+        <AddressingMode Name="Implied" OpCode="ea" Bytes="1" Cycles="2" />
+    </Instruction>
+    <Instruction Name="ORA">
+        <AddressingMode Name="Immediate" OpCode="09" Bytes="2" Cycles="2" />
+        <AddressingMode Name="ZeroPage" OpCode="05" Bytes="2" Cycles="3" />
+        <AddressingMode Name="ZeroPageX" OpCode="15" Bytes="2" Cycles="4" />
+        <AddressingMode Name="Absolute" OpCode="0d" Bytes="3" Cycles="4" />
+        <AddressingMode Name="AbsoluteX" OpCode="1d" Bytes="3" Cycles="4">
+            <AdditionalCycles Number="1" Reason="PageCrossed" />
+        </AddressingMode>
+        <AddressingMode Name="AbsoluteY" OpCode="19" Bytes="3" Cycles="4">
+            <AdditionalCycles Number="1" Reason="PageCrossed" />
+        </AddressingMode>
+        <AddressingMode Name="IndirectX" OpCode="01" Bytes="2" Cycles="6" />
+        <AddressingMode Name="IndirectY" OpCode="11" Bytes="2" Cycles="5">
+            <AdditionalCycles Number="1" Reason="PageCrossed" />
+        </AddressingMode>
+    </Instruction>
+    <Instruction Name="PHA">
+        <AddressingMode Name="Implied" OpCode="48" Bytes="1" Cycles="3" />
+    </Instruction>
+    <Instruction Name="PHP">
+        <AddressingMode Name="Implied" OpCode="08" Bytes="1" Cycles="3" />
+    </Instruction>
+    <Instruction Name="PLA">
+        <AddressingMode Name="Implied" OpCode="68" Bytes="1" Cycles="4" />
+    </Instruction>
+    <Instruction Name="PLP">
+        <AddressingMode Name="Implied" OpCode="28" Bytes="1" Cycles="4" />
+    </Instruction>
+    <Instruction Name="ROL">
+        <AddressingMode Name="Accumulator" OpCode="aa" Bytes="1" Cycles="2" />
+        <AddressingMode Name="ZeroPage" OpCode="26" Bytes="2" Cycles="5" />
+        <AddressingMode Name="ZeroPageX" OpCode="36" Bytes="2" Cycles="6" />
+        <AddressingMode Name="Absolute" OpCode="2e" Bytes="3" Cycles="6" />
+        <AddressingMode Name="AbsoluteX" OpCode="3e" Bytes="3" Cycles="7" />
+    </Instruction>
+    <Instruction Name="ROR">
+        <AddressingMode Name="Accumulator" OpCode="6a" Bytes="1" Cycles="2" />
+        <AddressingMode Name="ZeroPage" OpCode="66" Bytes="2" Cycles="5" />
+        <AddressingMode Name="ZeroPageX" OpCode="76" Bytes="2" Cycles="6" />
+        <AddressingMode Name="Absolute" OpCode="6e" Bytes="3" Cycles="6" />
+        <AddressingMode Name="AbsoluteX" OpCode="7e" Bytes="3" Cycles="7" />
+    </Instruction>
+    <Instruction Name="RTI">
+        <AddressingMode Name="Implied" OpCode="40" Bytes="1" Cycles="6" />
+    </Instruction>
+    <Instruction Name="RTS">
+        <AddressingMode Name="Implied" OpCode="60" Bytes="1" Cycles="6" />
+    </Instruction>
+    <Instruction Name="SBC">
+        <AddressingMode Name="Immediate" OpCode="e9" Bytes="2" Cycles="2" />
+        <AddressingMode Name="ZeroPage" OpCode="e5" Bytes="2" Cycles="3" />
+        <AddressingMode Name="ZeroPageX" OpCode="f5" Bytes="2" Cycles="4" />
+        <AddressingMode Name="Absolute" OpCode="ed" Bytes="3" Cycles="4" />
+        <AddressingMode Name="AbsoluteX" OpCode="fd" Bytes="3" Cycles="4">
+            <AdditionalCycles Number="1" Reason="PageCrossed" />
+        </AddressingMode>
+        <AddressingMode Name="AbsoluteY" OpCode="f9" Bytes="3" Cycles="4">
+            <AdditionalCycles Number="1" Reason="PageCrossed" />
+        </AddressingMode>
+        <AddressingMode Name="IndirectX" OpCode="e1" Bytes="2" Cycles="6" />
+        <AddressingMode Name="IndirectY" OpCode="f1" Bytes="2" Cycles="5">
+            <AdditionalCycles Number="1" Reason="PageCrossed" />
+        </AddressingMode>
+    </Instruction>
+    <Instruction Name="SEC">
+        <AddressingMode Name="Implied" OpCode="38" Bytes="1" Cycles="2" />
+    </Instruction>
+    <Instruction Name="SED">
+        <AddressingMode Name="Implied" OpCode="f8" Bytes="1" Cycles="2" />
+    </Instruction>
+    <Instruction Name="SEI">
+        <AddressingMode Name="Implied" OpCode="78" Bytes="1" Cycles="2" />
+    </Instruction>
+    <Instruction Name="STA">
+        <AddressingMode Name="ZeroPage" OpCode="85" Bytes="2" Cycles="3" />
+        <AddressingMode Name="ZeroPageX" OpCode="95" Bytes="2" Cycles="4" />
+        <AddressingMode Name="Absolute" OpCode="8d" Bytes="3" Cycles="4" />
+        <AddressingMode Name="AbsoluteX" OpCode="9d" Bytes="3" Cycles="5" />
+        <AddressingMode Name="AbsoluteY" OpCode="99" Bytes="3" Cycles="5" />
+        <AddressingMode Name="IndirectX" OpCode="81" Bytes="2" Cycles="6" />
+        <AddressingMode Name="IndirectY" OpCode="91" Bytes="2" Cycles="6" />
+    </Instruction>
+    <Instruction Name="STX">
+        <AddressingMode Name="ZeroPage" OpCode="86" Bytes="2" Cycles="3" />
+        <AddressingMode Name="ZeroPageY" OpCode="96" Bytes="2" Cycles="4" />
+        <AddressingMode Name="Absolute" OpCode="8e" Bytes="3" Cycles="4" />
+    </Instruction>
+    <Instruction Name="STY">
+        <AddressingMode Name="ZeroPage" OpCode="84" Bytes="2" Cycles="3" />
+        <AddressingMode Name="ZeroPageX" OpCode="94" Bytes="2" Cycles="4" />
+        <AddressingMode Name="Absolute" OpCode="8c" Bytes="3" Cycles="4" />
+    </Instruction>
+    <Instruction Name="TAX">
+        <AddressingMode Name="Implied" OpCode="aa" Bytes="1" Cycles="2" />
+    </Instruction>
+    <Instruction Name="TAY">
+        <AddressingMode Name="Implied" OpCode="a8" Bytes="1" Cycles="2" />
+    </Instruction>
+    <Instruction Name="TSX">
+        <AddressingMode Name="Implied" OpCode="ba" Bytes="1" Cycles="2" />
+    </Instruction>
+    <Instruction Name="TXA">
+        <AddressingMode Name="Implied" OpCode="8a" Bytes="1" Cycles="2" />
+    </Instruction>
+    <Instruction Name="TXS">
+        <AddressingMode Name="Implied" OpCode="9a" Bytes="1" Cycles="2" />
+    </Instruction>
+    <Instruction Name="TYA">
+        <AddressingMode Name="Implied" OpCode="98" Bytes="1" Cycles="2" />
+    </Instruction>
+</Instructions>
